@@ -1,33 +1,23 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tinon Turja Majumder · Research</title>
-    <meta name="description" content="Tinon Turja Majumder: textile engineer and data scientist working on physics-informed machine learning and plant data for industrial dyeing processes. Lead Research Assistant, SMART DYEING, Bangladesh University of Textiles." />
+    <meta name="description" content="Tinon Turja Majumder: process modelling and control of industrial batch processes, combining chemical engineering and machine learning. Lead Research Assistant, SMART DYEING, Bangladesh University of Textiles." />
     <meta name="author" content="Tinon Turja Majumder" />
     <meta name="theme-color" content="#ffffff" />
-    <script>
-      // Apply a saved theme before first paint. Light is the default.
-      try {
-        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
-      } catch (e) {}
-    </script>
     <link rel="canonical" href="https://tinonturjamajumder.net/" />
 
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <meta property="og:title" content="Tinon Turja Majumder · Research" />
-    <meta property="og:description" content="Physics-informed machine learning and plant data for industrial dyeing processes." />
+    <meta property="og:description" content="Process modelling and control of industrial batch processes, combining chemical engineering and machine learning." />
     <meta property="og:type" content="profile" />
     <meta property="og:url" content="https://tinonturjamajumder.net/" />
     <meta property="og:image" content="https://tinonturjamajumder.net/apple-touch-icon.png" />
     <meta name="twitter:card" content="summary" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
 
     <script type="application/ld+json">
       {
@@ -44,11 +34,505 @@
         ]
       }
     </script>
-  </head>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* VOICE: calm, scholarly, the person's own site, only reorganised.
+   IDEA: a printed department homepage with tabbed sections, like a bound CV with index tabs.
+   PICTURE: real figures from the research as card thumbnails on the Research tab.
+   COLOUR and TYPE: the site's own white ground, warm ink and brown accent; Source Serif 4 + Inter.
+   LAYOUT: one 860px column, sticky tab bar, each tab a short page. */
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#0f0f11);--ink:light-dark(#2a211b,#ece8e0);--mut:light-dark(#655b53,#a3a3ab);
+--card:light-dark(#fbf9f7,#17171a);--line:light-dark(#e5ddd5,#2a2a2e);--acc:light-dark(#6b4a2c,#d9b87a);--chip:light-dark(#f3eee8,#222226)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--acc) 35%,transparent);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.serif{font-family:"Source Serif 4",Georgia,serif}
+.proto{background:var(--chip);color:var(--mut);font-size:13px;text-align:center;padding:8px 16px;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:860px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:17px;color:var(--ink);text-decoration:none;padding:14px 0}
+nav{margin-left:auto;overflow-x:auto}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}nav li{flex:none}
+nav a{display:block;padding:16px 12px 14px;font-size:15px;color:var(--mut);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc);font-weight:500}
+@media(max-width:700px){nav{margin-left:0;width:100%}.brand{padding-bottom:0}nav a{padding:10px 10px 12px}}
+main{max-width:860px;margin:0 auto;padding:44px 20px 80px}
+.js .tab{display:none}.tab.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tab.on{animation:none}}
+.statement{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:19px;line-height:1.4;margin:12px 0 0;color:var(--ink);max-width:46ch}
+h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(34px,5vw,46px);line-height:1.08;margin:0;font-weight:600;text-wrap:balance}
+h2{font-family:"Source Serif 4",Georgia,serif;font-size:30px;line-height:1.15;margin:0 0 6px;font-weight:600}
+h3{font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.3;margin:0;font-weight:600}
+.lede{color:var(--mut);margin:0 0 28px}
+.small{font-size:14px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 136px;gap:32px;align-items:center}
+.hero img{width:136px;height:136px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.hero img{order:-1;width:108px;height:108px}}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.links a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:36px;display:inline-flex;align-items:center}
+.links a:hover{border-color:var(--acc)}
+.about p{font-size:17px;max-width:68ch}
+.news{list-style:none;padding:0;margin:0}
+.news li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.news time{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sec{margin-top:52px}
+.tl{margin:0 0 34px;padding:18px 20px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.tl-axis{position:relative;height:18px;margin-left:calc(210px + 14px);margin-right:calc(86px + 14px);font-size:12.5px;color:var(--mut)}
+.tl-axis span{position:absolute;top:0;padding-left:4px;border-left:1px solid var(--line)}
+.tl-row{display:grid;grid-template-columns:210px minmax(0,1fr) 86px;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.tl-lab{font-size:15px;font-weight:500;line-height:1.3}.tl-lab small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.tl-track{position:relative;height:12px;background:var(--chip);border-radius:6px}
+.tl-bar{position:absolute;top:0;bottom:0;background:var(--acc);border-radius:6px}.tl-bar.soft{opacity:.35}
+.tl-m{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--bg);border:2.5px solid var(--acc)}
+.tl-m.sq{border-radius:2px}
+.tl-when{font-size:13.5px;color:var(--mut);white-space:nowrap}
+.tl figcaption{margin-top:10px}
+@media(max-width:640px){.tl-row{grid-template-columns:1fr auto;gap:6px 10px}.tl-track{grid-column:1/-1;grid-row:2}.tl-axis{margin:0}}
+.rc .state{font-size:13.5px;color:#7a6f66;margin:14px 0 0}
+.rc .since{font-size:13.5px;color:#7a6f66;margin:22px 0 -14px}
+.grp{grid-column:1/-1;font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:600;color:var(--mut);margin:18px 0 -6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:8px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.rc{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;color:#16181d;text-decoration:none;border-radius:4px;padding:12px 12px 28px;border:1px solid #ececec;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.08);transition:transform .2s,box-shadow .2s}
+.rc:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.1)}
+.rc .art{width:100%;aspect-ratio:4/3;overflow:hidden;background:#fff;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:center}.rc .art img,.rc svg{width:100%;height:100%;object-fit:contain;display:block;padding:10px;background:#fff}
+.rc h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(22px,2.6vw,26px);line-height:1.2;margin:24px 14px 0;text-wrap:balance}
+.rc p{color:#5f6368;font-size:15.5px;margin:10px 18px 0;max-width:36ch}
+.rc .status{margin-top:16px;background:#f1ede8;color:#5b5049}.rc .status.new{background:#f6e3dc;color:#9c2a17}
+@media(prefers-reduced-motion:reduce){.rc,.rc:hover{transition:none;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.thumb{aspect-ratio:16/9;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.thumb.txt{background:var(--chip);padding:20px}
+.thumb.txt dl{display:grid;grid-template-columns:auto auto;gap:4px 14px;margin:0;font-size:14px}
+.thumb.txt dt{font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:600;color:var(--acc);text-align:right}
+.thumb.txt dd{margin:0;align-self:center;color:var(--mut)}
+.card .body{padding:16px 18px 18px}
+.card .meta{font-size:13px;color:var(--mut);margin:0 0 4px}
+.card p.tag{margin:6px 0 0;font-size:15px;color:var(--mut)}
+.status{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--mut);margin-top:10px}
+.status.new{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);font-weight:500}
+.back{display:none;font-size:15px;text-decoration:none;margin-bottom:18px}
+.js #tab-research article.proj{display:none}
+#tab-research.detail>*{display:none}
+#tab-research.detail>.back{display:inline-block}
+#tab-research.detail>article.proj.cur{display:block;border-top:0;margin-top:0;padding-top:0}
+#tab-research.detail>article.proj.cur>h3{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin-top:4px}
+.feat{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:26px clamp(18px,3vw,30px);scroll-margin-top:110px}
+article.proj{border-top:1px solid var(--line);padding-top:34px;margin-top:40px;scroll-margin-top:110px}
+dl.facts{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 24px;margin:18px 0 0}
+dl.facts dt{font-size:14px;color:var(--mut);font-weight:500}dl.facts dd{margin:0}
+@media(max-width:600px){dl.facts{grid-template-columns:1fr;gap:2px}dl.facts dd{margin-bottom:10px}}
+figure{margin:22px 0 0}figure img,.pthumb{background:#fff}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}
+figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+details{margin-top:10px;border:0;border-left:2px solid var(--line);background:none}
+summary{cursor:pointer;padding:6px 12px;font-size:14.5px;font-weight:500;color:var(--acc);min-height:44px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:12px;transition:transform .15s}
+details[open] summary::before{transform:rotate(45deg)}
+details>div{padding:4px 12px 8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(max-width:600px){.stats{grid-template-columns:1fr}}
+.stat{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg)}
+.stat b{font-family:"Source Serif 4",Georgia,serif;font-size:24px;color:var(--acc);display:block;line-height:1.1;white-space:nowrap}
+.stat span{font-size:13.5px}
+li.pub.hasthumb{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
+.pthumb{width:150px;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px;margin-top:4px}
+@media(max-width:600px){li.pub.hasthumb{grid-template-columns:1fr}.pthumb{width:100%;max-width:260px}}
+ol.pubs{list-style:none;padding:0;margin:0}
+ol.pubs>li{padding:26px 0;border-top:1px solid var(--line)}
+.kind{font-size:13px;color:var(--mut);margin:0 0 4px}
+.auth{font-size:14.5px;color:var(--mut);margin:6px 0 0}.auth b{color:var(--ink);font-weight:500}
+.plinks{font-size:14.5px;margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:11px 10px 11px 0;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:500;border-top:0}
+.rows{list-style:none;padding:0;margin:0}
+.rows li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.rows .when{color:var(--mut);font-size:14px;white-space:nowrap}
+@media(max-width:600px){.rows li{grid-template-columns:1fr;gap:0}}
+footer{border-top:1px solid var(--line);max-width:860px;margin:0 auto;padding:20px;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.note{border-left:3px solid var(--acc);background:var(--card);padding:12px 16px;font-size:14px;color:var(--mut);margin-top:16px;border-radius:0 6px 6px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:12.5px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#about">Tinon Turja Majumder</a>
+    <nav aria-label="Sections"><ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Research experience</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#cv">CV</a></li>
+    </ul></nav>
+  </div>
+</header>
 
-  <body>
-    <noscript>This site needs JavaScript. Email: tinonturja@gmail.com</noscript>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<main>
+<!-- ================= ABOUT ================= -->
+<section class="tab" id="tab-about" aria-label="About">
+  <div class="hero">
+    <div>
+      <h1>Tinon Turja Majumder</h1>
+      <p class="statement">Process modelling and control of industrial batch processes, combining chemical engineering and machine learning.</p>
+      <p class="small" style="margin:10px 0 0;font-size:15.5px">Lead Research Assistant, SMART DYEING · Bangladesh University of Textiles</p>
+      <p class="small" style="margin:2px 0 0">Mymensingh, Bangladesh</p>
+    </div>
+    <img src="/profile.jpg" alt="Portrait of Tinon Turja Majumder" width="136" height="136">
+  </div>
+  <div class="about" style="margin-top:28px">
+    <p>I model and control industrial batch processes, from reactive-dye adsorption kinetics to the heating of dye baths, by combining chemical engineering principles with machine learning on laboratory and plant data. I trained as a textile engineer in dyes and chemicals and then completed an M.Sc. in computer science with a data-science concentration.</p>
+    <p>I currently lead the data and modelling work on SMART DYEING, a project at Bangladesh University of Textiles, funded by the Asian Development Bank through BIRDI (SICIP), that aims at closed-loop control to reduce chemical, water and energy use in industrial knit dyeing.</p>
+  </div>
+  <div class="links">
+    <a href="mailto:tinonturja@gmail.com">tinonturja@gmail.com</a>
+    <a href="/CV.pdf">CV (PDF)</a>
+    <a href="https://orcid.org/0009-0000-0684-398X">ORCID</a>
+    <a href="https://github.com/Tinonturja">GitHub</a>
+    <a href="https://www.linkedin.com/in/tinon-turja-majumder-07b058202/">LinkedIn</a>
+  </div>
+
+  <div class="sec">
+    <h2>Research interests</h2>
+    <ul style="padding-left:20px;margin:10px 0 0">
+      <li>Data-driven and hybrid (physics + machine learning) models of industrial processes, with uncertainty quantification, toward digital twins of batch manufacturing.</li>
+      <li>Learning-based decision-making and closed-loop control of industrial processes under uncertainty, using large-scale plant and sensor data.</li>
+      <li>Physics-informed and scientific machine learning for parameter identification in reaction–sorption systems.</li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <h2>Recent</h2>
+    <ul class="news" style="margin-top:12px">
+      <li><time>Dec 2026</time><span>Released the code for an offline digital twin that forecasts dyeing-machine bath temperature fifteen minutes ahead (<a href="https://github.com/Tinonturja/smart-dyeing-digital-twin">GitHub</a>); results are exploratory.</span></li>
+      <li><time>Dec 2026</time><span><i>Hidden evaluation choices in high-resolution anomaly localization</i> posted on <a href="https://arxiv.org/abs/2612.13523">arXiv</a> (cs.CV).</span></li>
+      <li><time>Nov 2026</time><span>Released the code, frozen protocols and results of the pre-registered anomaly-localization study (<a href="https://github.com/Tinonturja/raw-fabrid-study">GitHub</a>, <a href="https://doi.org/10.5281/zenodo.24459807">Zenodo</a>).</span></li>
+      <li><time>Oct 2026</time><span>Submitted a manuscript on five free VPN services to <i>Security and Privacy</i> (Wiley); under review.</span></li>
+      <li><time>Oct 2026</time><span>Preprint on kinetic model discrimination for reactive-dye adsorption on a <i>Saccharum spontaneum</i> cellulose PVA/TiO₂ film posted on ChemRxiv.</span></li>
+      <li><time>Oct 2026</time><span>Finished a preregistered computer-vision pilot on knitted-fabric video; code, decision log and technical note are public.</span></li>
+      <li><time>Sep 2026</time><span>Review <i>From prediction to process control</i> posted on ChemRxiv; under review at <i>Chemical Engineering Journal Advances</i>.</span></li>
+      <li><time>Mar 2026</time><span>Started as Lead Research Assistant on SMART DYEING.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section class="tab" id="tab-research" aria-label="Research">
+  <a class="back" href="#research">← All research</a>
+  <h2>Research</h2>
+  <p class="lede">How process knowledge and machine learning can be combined so that models of industrial processes are accurate with limited data and useful for control, so that plants can use less water, chemicals and energy.</p>
+
+  <figure class="tl" aria-label="Research timeline, January 2024 to December 2026">
+    <div class="tl-axis"><span style="left:0">2024</span><span style="left:33.33%">2025</span><span style="left:66.67%">2026</span></div>
+    <div class="tl-row"><div class="tl-lab">SMART DYEING<small>proposal, then plant data and modelling</small></div><div class="tl-track"><div class="tl-bar soft" style="left:55.6%;width:16.6%"></div><div class="tl-bar" style="left:72.2%;width:27.8%"></div></div><div class="tl-when">Sep 2025 –</div></div>
+    <div class="tl-row"><div class="tl-lab">Digital twin<small>15-min bath-temperature forecast</small></div><div class="tl-track"><div class="tl-bar" style="left:75%;width:25%"></div><i class="tl-m sq" style="left:97.2%" title="Dec 2026: code released"></i></div><div class="tl-when">Apr 2026 –</div></div>
+    <div class="tl-row"><div class="tl-lab">Adsorption kinetics<small>PINN, waste-cotton and <i>Saccharum</i> films</small></div><div class="tl-track"><div class="tl-bar" style="left:0;width:100%"></div><i class="tl-m" style="left:86.1%" title="Aug 2026: first preprint"></i><i class="tl-m" style="left:91.7%" title="Oct 2026: second preprint"></i></div><div class="tl-when">Jan 2024 –</div></div>
+    <div class="tl-row"><div class="tl-lab">Anomaly localization<small>pre-registered evaluation study</small></div><div class="tl-track"><div class="tl-bar" style="left:75%;width:25%"></div><i class="tl-m" style="left:97.2%" title="Dec 2026: arXiv"></i></div><div class="tl-when">Apr 2026 –</div></div>
+    <figcaption>Bars show how long each line of work has run; round dots mark preprints, the square marks the code release. The light bar is the SMART DYEING proposal stage (Sep 2025 – Feb 2026).</figcaption>
+  </figure>
+  <div class="grid2">
+    <h3 class="grp">Chemical process modelling and control</h3>
+    <a class="rc" href="#experience" data-jump="p-smart">
+      <div class="art"><svg viewBox="0 0 520 390" role="img" aria-label="Horizontal bar chart of dyeing-controller records: 98,012 batch records, 57,133 with chemicals dosed, 55,989 dosed batches that ran at least 20 minutes, and 11,010 batches matched to water data." font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+  <rect width="520" height="390" fill="#fff"/>
+  <text x="18" y="36" font-size="21" font-weight="600" fill="#111">Dyeing-controller records</text>
+  <text x="18" y="60" font-size="15" fill="#555">Aug 2025 – Sep 2026, before modelling</text>
+  <g stroke="#e6e6e6"><path d="M210 84V318M282.5 84V318M355 84V318M427.5 84V318"/></g>
+  <g font-size="16" fill="#222" text-anchor="end">
+    <text x="200" y="114">All batches</text><text x="200" y="168">Chemicals dosed</text><text x="200" y="222">Dosed, ≥ 20 min</text><text x="200" y="276">With water data</text>
+  </g>
+  <g fill="#0072b2"><rect x="210" y="94" width="284.2" height="30"/><rect x="210" y="148" width="165.7" height="30"/><rect x="210" y="202" width="162.4" height="30"/><rect x="210" y="256" width="31.9" height="30" fill="#d55e00"/></g>
+  <g font-size="16" fill="#111"><text x="486" y="114" text-anchor="end" fill="#fff" font-weight="600">98,012</text><text x="382" y="168">57,133</text><text x="379" y="222">55,989</text><text x="248" y="276">11,010</text></g>
+  <path d="M210 84V318H505" fill="none" stroke="#333" stroke-width="1.3"/>
+  <g font-size="14" fill="#444" text-anchor="middle"><text x="210" y="340">0</text><text x="282.5" y="340">25k</text><text x="355" y="340">50k</text><text x="427.5" y="340">75k</text></g>
+  <text x="357" y="368" font-size="14" fill="#444" text-anchor="middle">Batches</text>
+</svg></div>
+      <p class="since">Since Sep 2025</p>
+      <h3>SMART DYEING</h3>
+      <p>Plant data toward model-based, closed-loop control of industrial knit dyeing.</p>
+    </a>
+    <a class="rc" href="#p-twin">
+      <div class="art"><svg viewBox="0 0 520 390" role="img" aria-label="Synthetic teaching example: bath temperature up to minute 35 and the programmed setpoint ramp. Fifteen minutes later the bath reaches 66.9 °C; holding the setpoint forecasts 57 °C and the thermal model 67.5 °C." font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<rect width="520" height="390" fill="#fff"/>
+<text x="18" y="34" font-size="20" font-weight="600" fill="#111">Forecast 15 minutes ahead</text>
+<text x="18" y="57" font-size="14" fill="#555">Synthetic teaching batch from the repository (°C)</text>
+<rect x="280.0" y="90" width="94.3" height="240" fill="#f2f4f7"/>
+<g stroke="#e8e8e8"><path d="M60 270.0H500"/><path d="M60 210.0H500"/><path d="M60 150.0H500"/><path d="M60 90.0H500"/></g>
+<path d="M60.0,234.0L66.3,234.0L72.6,234.0L78.9,234.0L85.1,234.0L91.4,234.0L97.7,234.0L104.0,234.0L110.3,234.0L116.6,234.0L122.9,234.0L129.1,231.0L135.4,228.0L141.7,225.0L148.0,222.0L154.3,219.0L160.6,216.0L166.9,213.0L173.1,210.0L179.4,207.0L185.7,204.0L192.0,201.0L198.3,198.0L204.6,195.0L210.9,192.0L217.1,189.0L223.4,186.0L229.7,183.0L236.0,180.0L242.3,177.0L248.6,174.0L254.9,171.0L261.1,168.0L267.4,165.0L273.7,162.0L280.0,159.0L286.3,156.0L292.6,153.0L298.9,150.0L305.1,147.0L311.4,144.0L317.7,141.0L324.0,138.0L330.3,135.0L336.6,132.0L342.9,129.0L349.1,126.0L355.4,126.0L361.7,126.0L368.0,126.0L374.3,126.0L380.6,126.0L386.9,126.0L393.1,126.0L399.4,126.0L405.7,126.0L412.0,126.0L418.3,126.0L424.6,126.0L430.9,126.0L437.1,126.0L443.4,126.0L449.7,126.0L456.0,126.0L462.3,126.0L468.6,126.0L474.9,129.0L481.1,132.0L487.4,135.0L493.7,138.0L500.0,141.0" fill="none" stroke="#7a7a7a" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M60.0,234.0L66.3,234.0L72.6,234.0L78.9,234.0L85.1,234.0L91.4,234.0L97.7,234.0L104.0,234.0L110.3,234.0L116.6,234.0L122.9,234.0L129.1,234.0L135.4,233.2L141.7,231.8L148.0,230.0L154.3,227.8L160.6,225.4L166.9,222.9L173.1,220.2L179.4,217.5L185.7,214.6L192.0,211.8L198.3,208.9L204.6,205.9L210.9,203.0L217.1,200.0L223.4,197.0L229.7,194.1L236.0,191.1L242.3,188.1L248.6,185.1L254.9,182.1L261.1,179.1L267.4,176.1L273.7,173.1L280.0,170.1" fill="none" stroke="#d55e00" stroke-width="2.6"/>
+<path d="M280.0 90V330" stroke="#333" stroke-width="1"/>
+<text x="274.0" y="322" font-size="12" fill="#333" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">now, 35 min</text>
+<path d="M374.3 90V330" stroke="#999" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="379.3" y="322" font-size="12" fill="#555" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">+15 min</text>
+<rect x="368.3" y="153.0" width="12" height="12" fill="#9e9e9e"/>
+<circle cx="374.3" cy="127.5" r="7" fill="#0072b2"/>
+<circle cx="374.3" cy="129.2" r="3.5" fill="#111"/>
+<g font-size="13" fill="#222" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round"><text x="386.3" y="164.0">Hold setpoint: 57</text><text x="362.3" y="149.5" fill="#0072b2" text-anchor="end">Thermal model: 67.5</text><text x="362.3" y="117.2" text-anchor="end">Actual: 66.9</text></g>
+<path d="M60 84V330H500" fill="none" stroke="#333" stroke-width="1.3"/>
+<g font-size="13" fill="#444"><text x="52" y="335.0" text-anchor="end">0</text><text x="52" y="275.0" text-anchor="end">20</text><text x="52" y="215.0" text-anchor="end">40</text><text x="52" y="155.0" text-anchor="end">60</text><text x="52" y="95.0" text-anchor="end">80</text><text x="60.0" y="352" text-anchor="middle">0</text><text x="122.9" y="352" text-anchor="middle">10</text><text x="185.7" y="352" text-anchor="middle">20</text><text x="248.6" y="352" text-anchor="middle">30</text><text x="311.4" y="352" text-anchor="middle">40</text><text x="374.3" y="352" text-anchor="middle">50</text><text x="437.1" y="352" text-anchor="middle">60</text><text x="500.0" y="352" text-anchor="middle">70</text></g>
+<text x="280" y="374" font-size="13" fill="#444" text-anchor="middle">Minutes from batch start</text>
+<g font-size="12.5" fill="#333"><path d="M300 74h20" stroke="#d55e00" stroke-width="2.6"/><text x="326" y="78">Bath</text><path d="M372 74h20" stroke="#7a7a7a" stroke-width="1.6" stroke-dasharray="5 4"/><text x="398" y="78">Setpoint</text></g>
+</svg></div>
+      <p class="since">Since Apr 2026</p>
+      <h3>Digital twin for bath temperature</h3>
+      <p>A thermal model of the dye bath that follows the planned program, with a learned correction, forecasts temperature fifteen minutes ahead.</p>
+    </a>
+    <a class="rc" href="#p-pinn">
+      <div class="art"><img src="/figures/card-kinetics.webp" alt="Measured uptake over 180 minutes at 40 mg per litre with four fitted kinetic laws; burst plus square-root-of-time follows the points." loading="lazy"></div>
+      <p class="since">Since Jan 2024</p>
+      <h3>Adsorption kinetics</h3>
+      <p>Adsorption kinetics and equilibria of reactive dyes on cellulose films, with physics-informed parameter identification.</p>
+    </a>
+    <h3 class="grp">Computer vision for textile inspection</h3>
+    <a class="rc" href="#p-anomaly">
+      <div class="art"><img src="/figures/hidden-eval-card.webp" alt="Anomaly maps of a RAW-FABRID frame with a scratch defect, scored whole and scored as 256 px tiles, from the paper's graphical abstract." loading="lazy"></div>
+      <p class="since">Since Apr 2026</p>
+      <h3>Evaluation choices in anomaly localization</h3>
+      <p>How a fabric frame is cut, and what the memory bank is fitted on, changes the score as much as the detector does.</p>
+    </a>
+    <a class="rc" href="#p-video">
+      <div class="art"><img src="/figures/card-video.webp" alt="Scatter of warp errors for 200 frame pairs: warping by the measured shift and by its reverse fit about equally badly." loading="lazy"></div>
+      <p class="since">2026</p>
+      <h3>Preregistered fabric-video pilot</h3>
+      <p>Motion-aligned anomaly detection: a preregistered pilot that stopped at validation.</p>
+    </a>
+  </div>
+  <p class="small" style="margin-top:12px">Card images are cropped from figures in the papers and code archives; the SMART DYEING chart is drawn from the project's record counts, and the digital-twin chart from the synthetic teaching batch in its repository.</p>
+
+  <article class="proj" id="p-twin">
+    <p class="kind">Apr 2026 – present · SMART DYEING · offline digital twin</p>
+    <h3>Fifteen minutes ahead: forecasting bath temperature in industrial dyeing machines</h3>
+    <p>A dyeing machine follows a program of ramps and holds. During a batch, the current setpoint is easy to observe; predicting the temperature fifteen minutes later requires anticipating when the program will move to its next step. This offline digital twin links controller events, stored programs and temperature records on the batch clock. A thermal model follows the planned setpoint path, and a gradient-boosted model learns a correction from earlier batches.</p>
+    <div class="scroll" style="margin-top:18px"><table>
+      <thead><tr><th>Method (MAE, °C)</th><th style="text-align:right">April → May</th><th style="text-align:right">Early → late June</th></tr></thead>
+      <tbody>
+        <tr><td>Current setpoint</td><td style="text-align:right">4.97</td><td style="text-align:right">4.90</td></tr>
+        <tr><td>Thermal response to the planned program</td><td style="text-align:right">4.38</td><td style="text-align:right">4.49</td></tr>
+        <tr><td>Gradient-boosted model with program information</td><td style="text-align:right">3.42</td><td style="text-align:right">3.53</td></tr>
+        <tr><td><b style="font-weight:600">Thermal forecast with a learned correction</b></td><td style="text-align:right"><b>3.23</b></td><td style="text-align:right"><b>3.33</b></td></tr>
+        <tr><td class="small">Evaluation batches</td><td style="text-align:right" class="small">3,580</td><td style="text-align:right" class="small">1,239</td></tr>
+      </tbody></table></div>
+    <p>On the June evaluation the hybrid gained 0.20 °C over the program-informed machine-learning model (95% batch-bootstrap interval 0.15–0.24 °C), and 1.57 °C over the current setpoint (1.48–1.65 °C). During steady setpoints the simple forecast did better: 0.54 °C against 1.21 °C for the hybrid.</p>
+    <figure><img src="/figures/twin-forecast-comparison.svg" alt="June evaluation: across all forecasts the hybrid has lower error than holding the setpoint (3.33 against 4.90 °C); during steady setpoints holding the setpoint is better (0.54 against 1.21 °C)." loading="lazy"><figcaption>Figure from the repository.</figcaption></figure>
+    
+    <details><summary>Try the interactive replay viewer (synthetic example)</summary><div>
+      <iframe src="/twin-replay.html" title="Interactive replay of a synthetic dyeing batch with 15-minute forecasts" loading="lazy" style="width:100%;height:860px;border:1px solid var(--line);border-radius:8px;background:#fffcf6"></iframe>
+      <p class="small">The repository's synthetic teaching batch (fictional ramp, hold and cooldown), not plant data. <a href="/twin-replay.html">Open it on its own page</a>.</p>
+    </div></details>
+    <p class="small">Limitations: both periods were inspected during development, so these results are exploratory. Program-step meanings were inferred from the records, live access to the running step still needs verification, and independent evaluation on a later factory export is pending.</p>
+    <p class="plinks"><a href="https://github.com/Tinonturja/smart-dyeing-digital-twin">code and documentation</a><a href="https://github.com/Tinonturja/smart-dyeing-digital-twin/blob/main/docs/FORECAST_PROTOCOL.md">forecast protocol</a><a href="https://github.com/Tinonturja/smart-dyeing-digital-twin/blob/main/docs/LEAKAGE_TESTS.md">leakage checks</a></p>
+  </article>
+  <article class="proj" id="p-pinn">
+    <p class="kind">Jan 2024 – present · laboratory studies (waste-cotton and <i>Saccharum spontaneum</i> films)</p>
+    <h3>Physics-informed identification of adsorption kinetics</h3>
+    <dl class="facts">
+      <dt>Problem</dt><dd>Estimate kinetic parameters of reactive-dye adsorption on a biofilm from a small batch dataset.</dd>
+      <dt>Result</dt><dd>An inverse physics-informed network generalised best of six models (leave-one-out R² 0.989). On a second biofilm, a preregistered simulation showed that with eight kinetic points a classical law chosen by AICc predicted better.</dd>
+    </dl>
+    <figure><img src="/figures/wcf-train-vs-loo.webp" alt="Training versus leave-one-out R² for six models." loading="lazy"><figcaption>Training versus leave-one-out R² for six models (from the ChemRxiv preprint).</figcaption></figure>
+    <details><summary>Show method, limitations and the second study</summary><div>
+      <p>An inverse PINN in PyTorch penalises the residual of the pseudo-second-order law <i>dq/dt = k₂(qₑ − q)²</i>, so k₂ and qₑ are learned as physical parameters; a coupled Freundlich–kinetics model reproduced data at two dosages (R² 0.962 and 0.992).</p>
+      <p class="small">Limitations: single-shot measurements without replicates, one dye, one temperature, no uncertainty quantification.</p>
+      <figure><img src="/figures/catkin-learners-vs-classical.webp" alt="Learned models against the AICc-selected classical law on simulated data." loading="lazy"><figcaption>Second study: learned models against the classical law on 95,000 simulated replicates.</figcaption></figure>
+    </div></details>
+  </article>
+  <article class="proj" id="p-anomaly">
+    <p class="kind">Apr 2026 – present · pre-registered; code, protocols and results public</p>
+    <h3>Hidden evaluation choices in high-resolution anomaly localization</h3>
+    <p>Anomaly-localization benchmarks make quiet choices: how images are cropped, whether a high-resolution frame is scored whole or in tiles, and what the detector's memory bank is fitted on. I measured what each choice does to the scores across four datasets, with every protocol written and fingerprinted before its results existed.</p>
+    <div class="stats">
+      <div class="stat"><b>7.39%</b><span>of marked defect pixels fall outside every released crop</span></div>
+      <div class="stat"><b>−0.024 AP</b><span>when frames are cut into 256 px tiles (every roll, five bank refits)</span></div>
+      <div class="stat"><b>0.047 AP</b><span>between two Wide-ResNet-50 detectors: layout and bank effects are of the same order</span></div>
+    </div>
+    <figure><img src="/figures/hidden-eval-graphical-abstract.webp" alt="Graphical abstract: a RAW-FABRID fabric frame with a scratch defect, its anomaly map scored whole and scored as 256 px tiles, and the three headline numbers 7.39%, −0.024 and 0.047." loading="lazy"><figcaption>Graphical abstract of the arXiv paper.</figcaption></figure>
+    <details><summary>Show detailed findings and figures</summary><div>
+      <p>With 512 px tiles the loss falls to 0.010. On 21 further OLP fabrics, tiling lowered AP by 0.011 on 17 of 21 (interval includes zero). Fitting each bank on its own layout removed a 0.2 AP apparent tiling gain for DINOv2.</p>
+      <p><b>Patch-level reporting.</b> Under the AITEX blind-grid protocol, 53% of the patches labelled "defect" contain less than 1% defect.</p>
+      <figure><img src="/figures/anomaly-score-maps.webp" alt="Anomaly score heatmaps, native against tiled." loading="lazy"><figcaption>Same image and detector, native against tiled. Images: VisA (CC BY-NC-SA 4.0) and RAW-FABRID v1 (CC BY 4.0).</figcaption></figure>
+      <figure><img src="/figures/anomaly-e2-bank-layout.webp" alt="Pixel AP for tiled and native inference with two memory-bank layouts." loading="lazy"><figcaption>The paired 2 × 2 bank experiment.</figcaption></figure>
+    </div></details>
+    <p class="plinks"><a href="https://arxiv.org/abs/2612.13523">arXiv:2612.13523</a><a href="https://github.com/Tinonturja/raw-fabrid-study">code and protocols</a><a href="https://doi.org/10.5281/zenodo.24459807">Zenodo archive</a></p>
+  </article>
+  <article class="proj" id="p-video">
+    <p class="kind">2026 · independent project · computer vision</p>
+    <h3>Motion-aligned anomaly detection on knitted-fabric video: a preregistered pilot</h3>
+    <dl class="facts">
+      <dt>Question</dt><dd>Does averaging anomaly maps at the same physical location, after aligning frames to fabric motion, reduce false alarms and missed defects?</dd>
+      <dt>Outcome</dt><dd>Stage 2 stopped at validation: a motion-direction check held on 112 of 200 frame pairs (190 required), because the fabric pattern repeats about once per frame of motion. No test result exists.</dd>
+    </dl>
+    <details><summary>Show data, design and figure</summary><div>
+      <p>TSFabrics (Ni et al., 2026, Scientific Data): 93,196 frames in 22 scenarios. PatchCore-style detector with phase-correlation motion. Protocol frozen and hashed before any code ran; test scenarios behind an access gate; 144 automated tests.</p>
+      <figure><img src="/figures/tsfabrics-at06b.webp" alt="Why the pilot stopped: warp errors for 200 frame pairs." loading="lazy"><figcaption>Why the pilot stopped, drawn from the committed Stage 2 record.</figcaption></figure>
+    </div></details>
+    <p class="plinks"><a href="https://github.com/Tinonturja/tsfabrics_alignment_pilot">code and records</a><a href="https://github.com/Tinonturja/tsfabrics_alignment_pilot/blob/main/docs/TECHNICAL_NOTE.md">technical note</a></p>
+  </article>
+  <section class="sec" id="code-data" aria-label="Code and data">
+    <h2>Code and data</h2>
+    <p class="lede">Every study has its code public. Archived versions carry a Zenodo DOI.</p>
+    <table class="stack"><thead><tr><th>Project</th><th>Repository</th><th>Archive</th></tr></thead><tbody id="repos"><tr><td data-l="Project">Digital twin for bath temperature</td><td data-l="Repository"><a href="https://github.com/Tinonturja/smart-dyeing-digital-twin">smart-dyeing-digital-twin</a></td><td data-l="Archive"></td></tr><tr><td data-l="Project">Hidden evaluation choices (anomaly localization)</td><td data-l="Repository"><a href="https://github.com/Tinonturja/raw-fabrid-study">raw-fabrid-study</a></td><td data-l="Archive"><a href="https://doi.org/10.5281/zenodo.24459807">10.5281/zenodo.24459807</a></td></tr><tr><td data-l="Project">Saccharum spontaneum film kinetics</td><td data-l="Repository"><a href="https://github.com/Tinonturja/Catkin_Biofilm_Adsorption">Catkin_Biofilm_Adsorption</a></td><td data-l="Archive"><a href="https://doi.org/10.5281/zenodo.23195584">10.5281/zenodo.23195584</a></td></tr><tr><td data-l="Project">Waste-cotton biofilm PINN</td><td data-l="Repository"><a href="https://github.com/Tinonturja/WCF_Biofilm_Adsorption">WCF_Biofilm_Adsorption</a></td><td data-l="Archive"><a href="https://doi.org/10.5281/zenodo.21952872">10.5281/zenodo.21952872</a></td></tr><tr><td data-l="Project">Fabric-video alignment pilot</td><td data-l="Repository"><a href="https://github.com/Tinonturja/tsfabrics_alignment_pilot">tsfabrics_alignment_pilot</a></td><td data-l="Archive"></td></tr></tbody></table>
+  </section>
+</section>
+
+<!-- ================= RESEARCH EXPERIENCE ================= -->
+<section class="tab" id="tab-experience" aria-label="Research experience">
+  <h2>Research experience</h2>
+  <p class="lede">Industrial and laboratory research, 2024 to present.</p>
+
+  <article class="feat" id="p-smart">
+    <div class="feat-top">
+      <div>
+        <p class="kind">Mar 2026 – present · Bangladesh University of Textiles</p>
+        <h3 style="font-size:26px">Lead Research Assistant, SMART DYEING</h3>
+        <p style="margin:8px 0 0">Industrial reactive dyeing of knit fabric uses large amounts of chemicals, water and energy. SMART DYEING aims at AI-driven closed-loop process control to reduce them. I lead the data and modelling work.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>98,012</b><span>dyeing-controller batch records extracted, with 97,655 decoded telemetry logs</span></div>
+      <div class="stat"><b>47,403</b><span>batches in a verified recipe corpus (2021–2026), from 459,267 raw ERP records</span></div>
+      <div class="stat"><b>R² 0.54</b><span>first water-use model (random forest, cross-validated, 11,010 batches)</span></div>
+    </div>
+    <dl class="facts">
+      <dt>Funding</dt><dd>Asian Development Bank through BIRDI under SICIP (BDT 2.18 crore, about US$177,000), awarded after four review rounds.</dd>
+      <dt>PI</dt><dd>Prof. Dr. Mohammad Forhad Hossain</dd>
+      <dt>Fieldwork</dt><dd>DBL Group fabric division. I also installed water flow metering on production dyeing machines.</dd>
+      <dt>My role</dt><dd>Wrote and defended the funded proposal (Sep 2025 – Feb 2026); now lead data extraction, cleaning and modelling.</dd>
+      <dt>Digital twin</dt><dd>An offline digital twin that forecasts bath temperature fifteen minutes ahead from controller and program records (see <a href="#p-twin">Research</a>).</dd>
+      <dt>Status</dt><dd class="small">The baseline water model leaves much of the variation unexplained, which is the starting point for better process models. Closed-loop control has not been implemented yet; it is the next phase.</dd>
+    </dl>
+  </article>
+
+  <h3 style="margin-top:44px">Other research roles</h3>
+  <ul class="rows" style="margin-top:10px">
+    <li><span class="when">Sep 2025 – Feb 2026</span><span><b style="font-weight:500">Proposal author, SMART DYEING</b><span class="small" style="display:block">Wrote and defended the funded proposal through four BIRDI review rounds</span></span></li>
+    <li><span class="when">Jan 2024 – Dec 2025</span><span><b style="font-weight:500">Research Assistant, Dyes and Chemicals Engineering Laboratory</b><span class="small" style="display:block">Bangladesh University of Textiles. Related work: physics-informed adsorption kinetics (see <a href="#p-pinn">Research</a>).</span></span></li>
+    <li><span class="when">2026</span><span><b style="font-weight:500">Independent computer-vision studies</b><span class="small" style="display:block">The anomaly-localization study and the fabric-video pilot (see <a href="#p-anomaly">Research</a>).</span></span></li>
+  </ul>
+</section>
+
+<!-- ================= PUBLICATIONS ================= -->
+<section class="tab" id="tab-publications" aria-label="Publications">
+  <h2>Publications</h2>
+  <p class="lede">All items are preprints or under review; status as of December 2026. * corresponding author</p>
+  <ol class="pubs" id="publist"><li class="pub hasthumb"><img alt="" class="pthumb" loading="lazy" src="/figures/hidden-eval-card.webp"/><div><p class="kind">Preprint · arXiv 2026</p><h3><a href="https://arxiv.org/abs/2612.13523" style="color:inherit;text-decoration:none">Hidden evaluation choices in high-resolution anomaly localization</a></h3>
+<p class="auth"><b>Tinon Turja Majumder</b>, Mohammad Forhad Hossain, Mohammad Nurul Huda*</p>
+<p class="small" style="margin:4px 0 0">arXiv preprint arXiv:2612.13523 [cs.CV], December 2026. <span style="color:var(--ink)">Preprint, not yet peer reviewed.</span></p>
+<p class="small" style="margin:6px 0 0"><b style="color:var(--ink);font-weight:500">My role:</b> First author.</p>
+<details><summary>Abstract</summary><div><p style="margin-top:0">How a fabric frame is cut, and what the memory bank is fitted on, changes the score as much as the detector does. On RAW-FABRID, 7.39% of marked defect pixels fall outside every released crop; cutting frames into 256 px tiles lowered AP by 0.024 on every roll; for scale, two Wide-ResNet-50 detectors differ by 0.047 AP. Check before comparing detectors: crop coverage from labels, bank fitted on the layout you score, defects crossing tile edges, compute cost.</p></div></details>
+<p class="plinks"><a href="https://arxiv.org/abs/2612.13523">arXiv</a><a href="https://github.com/Tinonturja/raw-fabrid-study">code</a><a href="https://doi.org/10.5281/zenodo.24459807">Zenodo</a></p></div></li><li class="pub hasthumb"><img alt="" class="pthumb" loading="lazy" src="/figures/card-kinetics.webp"/><div><p class="kind">Preprint · ChemRxiv 2026</p><h3><a href="https://doi.org/10.26434/chemrxiv.15011158/v1" style="color:inherit;text-decoration:none">Reactive dye adsorption and recovery using a PVA/TiO2 film containing Saccharum spontaneum flower-fibre cellulose: kinetic model discrimination beyond pseudo-second-order</a></h3>
+<p class="auth">Kazi Sirajul Islam, Md Shajjad Khan Faisal*, <b>Tinon Turja Majumder*</b>, Sk. Mainuddin, Mahmudul Hasan, Mohammad Forhad Hossain, Niger Sultana, Ashraful Alam Aulia</p>
+<p class="small" style="margin:4px 0 0">ChemRxiv preprint, posted 27 October 2026, DOI 10.26434/chemrxiv.15011158/v1. <span style="color:var(--ink)">Preprint, not yet peer reviewed.</span></p>
+<p class="small" style="margin:6px 0 0"><b style="color:var(--ink);font-weight:500">My role:</b> Kinetic and isotherm modelling, and the simulation study; corresponding author.</p>
+<details><summary>Abstract</summary><div><p style="margin-top:0">Compares eleven kinetic laws and three isotherms with leave-one-out validation and calibration uncertainty; a burst + √t law described the kinetics best (Akaike weight 0.77), and a preregistered simulation of 95,000 synthetic experiments found that a physics-informed network did not improve on the classical description at this data density.</p></div></details>
+<p class="plinks"><a href="https://doi.org/10.26434/chemrxiv.15011158/v1">preprint</a><a href="https://github.com/Tinonturja/Catkin_Biofilm_Adsorption">code and data</a></p></div></li><li class="pub"><div><p class="kind">Review · preprint, under review · 2026</p><h3><a href="https://doi.org/10.26434/chemrxiv.15009673/v2" style="color:inherit;text-decoration:none">From prediction to process control: a critical review of machine learning in reactive dyeing of cotton</a></h3>
+<p class="auth">Sk. Mainuddin, <b>Tinon Turja Majumder*</b>, Md Shajjad Khan Faisal</p>
+<p class="small" style="margin:4px 0 0">ChemRxiv preprint, DOI 10.26434/chemrxiv.15009673/v2. <span style="color:var(--ink)">Under review at Chemical Engineering Journal Advances.</span></p>
+<p class="small" style="margin:6px 0 0"><b style="color:var(--ink);font-weight:500">My role:</b> Literature screening, coding of studies, synthesis; corresponding author.</p>
+<details><summary>Abstract</summary><div><p style="margin-top:0">Reviews machine-learning work on reactive exhaust dyeing of cotton and argues the field must move from offline shade and recipe prediction toward learned closed-loop process control.</p></div></details>
+<p class="plinks"><a href="https://doi.org/10.26434/chemrxiv.15009673/v2">preprint</a></p></div></li><li class="pub hasthumb"><img alt="" class="pthumb" loading="lazy" src="/figures/wcf-train-vs-loo.webp"/><div><p class="kind">Preprint, under review · 2026</p><h3><a href="https://doi.org/10.26434/chemrxiv.15008049/v1" style="color:inherit;text-decoration:none">Interfacial Mechanisms of Reactive Dye Adsorption on a Waste-Cotton Derived PVA/TiO₂/Cellulose Biofilm: A Molecular Dynamics and Physics-Informed Predictive Framework</a></h3>
+<p class="auth">Md Shajjad Khan Faisal, <b>Tinon Turja Majumder*</b>, Kazi Sirajul Islam*, Sk. Mainuddin, Mohammad Forhad Hossain, Niger Sultana, Mahmudul Hasan</p>
+<p class="small" style="margin:4px 0 0">ChemRxiv preprint, DOI 10.26434/chemrxiv.15008049/v1. <span style="color:var(--ink)">Under review at Chemical Engineering Journal Advances.</span></p>
+<p class="small" style="margin:6px 0 0"><b style="color:var(--ink);font-weight:500">My role:</b> Inverse physics-informed neural network, model benchmarking and code. Molecular dynamics and DFT were carried out by co-authors.</p>
+<details><summary>Abstract</summary><div><p style="margin-top:0">Combines adsorption experiments, molecular simulation and physics-informed machine learning to explain and predict reactive-dye uptake on a biofilm made from waste cotton.</p></div></details>
+<p class="plinks"><a href="https://doi.org/10.26434/chemrxiv.15008049/v1">preprint</a><a href="https://github.com/Tinonturja/WCF_Biofilm_Adsorption">code</a><a href="https://doi.org/10.5281/zenodo.21952872">software DOI</a></p></div></li></ol>
+  <h2 style="margin-top:56px;font-size:24px">Other work</h2>
+  <ol class="pubs" id="otherlist"><li class="pub"><div><p class="kind">Manuscript under review · 2026</p><h3>Unmasking Free VPNs: An Empirical Evaluation of Performance, Data-Leak Protection and Privacy Policies of Five Popular Services</h3>
+<p class="auth">Fawaz Farabi, <b>Tinon Turja Majumder*</b>, Mohammad Forhad Hossain</p>
+<p class="small" style="margin:4px 0 0">Submitted manuscript, October 2026. <span style="color:var(--ink)">Under review at Security and Privacy (Wiley).</span></p>
+<p class="small" style="margin:6px 0 0"><b style="color:var(--ink);font-weight:500">My role:</b> Coding and comparative analysis of the VPN services; corresponding author.</p>
+<details><summary>Abstract</summary><div><p style="margin-top:0">An empirical comparison of five popular free VPN services on performance, protection against data leaks, and what their privacy policies say.</p></div></details>
+</div></li></ol>
+  <h3 style="margin-top:28px">M.Sc. course reports</h3>
+  <p class="small">Six unpublished reports written for M.Sc. courses at United International University.</p>
+  <ul class="rows" id="reports"><li style="grid-template-columns:1fr"><span>Efficient-FashionBERT: a scalable two-tower model for cross-modal fashion retrieval<span class="small" style="display:block">Tinon Turja Majumder</span></span></li><li style="grid-template-columns:1fr"><span>Learned query optimization in modern database systems: a survey<span class="small" style="display:block">Tinon Turja Majumder</span></span></li><li style="grid-template-columns:1fr"><span>Fabric defect detection using histogram equalization and a convolutional neural network<span class="small" style="display:block">Tinon Turja Majumder, Md. Mahir Uddin</span></span></li><li style="grid-template-columns:1fr"><span>Automated density-based splitting of merged clusters<span class="small" style="display:block">Md. Mahir Uddin, Tinon Turja Majumder</span></span></li><li style="grid-template-columns:1fr"><span>An intelligent irrigation decision support system using IoT and weather data<span class="small" style="display:block">Tinon Turja Majumder, Md. Mahir Uddin, Md. Mokit Hossain</span></span></li><li style="grid-template-columns:1fr"><span>A smart parking system for Bangladesh: bilingual licence-plate detection with IoT and WSN<span class="small" style="display:block">Md. Motaharul Islam, Tinon Turja Majumder</span></span></li></ul>
+</section>
+
+<!-- ================= CV ================= -->
+<section class="tab" id="tab-cv" aria-label="CV">
+  <h2>CV</h2>
+  <p class="lede">Research roles are under <a href="#experience">Research experience</a>; code and data are listed at the end of <a href="#research">Research</a>. The full CV is <a href="/CV.pdf">available as a PDF</a>.</p>
+  <h3>Other experience</h3>
+  <ul class="rows" id="exp" style="margin:10px 0 36px"><li><span class="when">Mar 2023 – May 2023</span><span><b style="font-weight:500">Industrial intern</b><span class="small" style="display:block">Fakir Knitwears Ltd.</span></span></li><li><span class="when">Mar 2018 – Jun 2024</span><span><b style="font-weight:500">Instructor, Mathematics and Analytical Reasoning (part-time)</b><span class="small" style="display:block">Udvash</span></span></li></ul>
+  <h3>Education</h3>
+  <ul class="rows" id="edu" style="margin-top:10px"><li><span class="when">2024 – 2025</span><span><b style="font-weight:500">M.Sc. in Computer Science and Engineering, Data Science concentration</b><span class="small" style="display:block">United International University, Dhaka</span></span></li><li><span class="when">2018 – 2023</span><span><b style="font-weight:500">B.Sc. in Textile Engineering, Dyes and Chemicals</b><span class="small" style="display:block">Bangladesh University of Textiles, Dhaka</span></span></li></ul>
+  <h3 style="margin-top:36px">Contact</h3>
+  <p>The best way to reach me is by email at <a href="mailto:tinonturja@gmail.com">tinonturja@gmail.com</a>. I am based in Mymensingh, Bangladesh.</p>
+</section>
+</main>
+
+<footer><span>© 2026 Tinon Turja Majumder</span><span>Last updated December 2026</span></footer>
+
+<script>
+{
+const ME="Tinon Turja Majumder";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pubs=[
+ {kind:"Preprint · arXiv 2026",role:"First author.",thumb:"/figures/hidden-eval-card.webp",title:"Hidden evaluation choices in high-resolution anomaly localization",authors:[[ME],["Mohammad Forhad Hossain"],["Mohammad Nurul Huda",1]],src:"arXiv preprint arXiv:2612.13523 [cs.CV], December 2026",status:"Preprint, not yet peer reviewed",
+  summary:"How a fabric frame is cut, and what the memory bank is fitted on, changes the score as much as the detector does. On RAW-FABRID, 7.39% of marked defect pixels fall outside every released crop; cutting frames into 256 px tiles lowered AP by 0.024 on every roll; for scale, two Wide-ResNet-50 detectors differ by 0.047 AP. Check before comparing detectors: crop coverage from labels, bank fitted on the layout you score, defects crossing tile edges, compute cost.",
+  links:[["arXiv","https://arxiv.org/abs/2612.13523"],["code","https://github.com/Tinonturja/raw-fabrid-study"],["Zenodo","https://doi.org/10.5281/zenodo.24459807"]]},
+ {kind:"Preprint · ChemRxiv 2026",thumb:"/figures/card-kinetics.webp",title:"Reactive dye adsorption and recovery using a PVA/TiO2 film containing Saccharum spontaneum flower-fibre cellulose: kinetic model discrimination beyond pseudo-second-order",authors:[["Kazi Sirajul Islam"],["Md Shajjad Khan Faisal",1],[ME,1],["Sk. Mainuddin"],["Mahmudul Hasan"],["Mohammad Forhad Hossain"],["Niger Sultana"],["Ashraful Alam Aulia"]],src:"ChemRxiv preprint, posted 27 October 2026, DOI 10.26434/chemrxiv.15011158/v1",status:"Preprint, not yet peer reviewed",
+  summary:"Compares eleven kinetic laws and three isotherms with leave-one-out validation and calibration uncertainty; a burst + √t law described the kinetics best (Akaike weight 0.77), and a preregistered simulation of 95,000 synthetic experiments found that a physics-informed network did not improve on the classical description at this data density.",
+  role:"Kinetic and isotherm modelling, and the simulation study; corresponding author.",links:[["preprint","https://doi.org/10.26434/chemrxiv.15011158/v1"],["code and data","https://github.com/Tinonturja/Catkin_Biofilm_Adsorption"]]},
+ {kind:"Review · preprint, under review · 2026",title:"From prediction to process control: a critical review of machine learning in reactive dyeing of cotton",authors:[["Sk. Mainuddin"],[ME,1],["Md Shajjad Khan Faisal"]],src:"ChemRxiv preprint, DOI 10.26434/chemrxiv.15009673/v2",status:"Under review at Chemical Engineering Journal Advances",
+  summary:"Reviews machine-learning work on reactive exhaust dyeing of cotton and argues the field must move from offline shade and recipe prediction toward learned closed-loop process control.",
+  role:"Literature screening, coding of studies, synthesis; corresponding author.",links:[["preprint","https://doi.org/10.26434/chemrxiv.15009673/v2"]]},
+ {kind:"Preprint, under review · 2026",thumb:"/figures/wcf-train-vs-loo.webp",title:"Interfacial Mechanisms of Reactive Dye Adsorption on a Waste-Cotton Derived PVA/TiO₂/Cellulose Biofilm: A Molecular Dynamics and Physics-Informed Predictive Framework",authors:[["Md Shajjad Khan Faisal"],[ME,1],["Kazi Sirajul Islam",1],["Sk. Mainuddin"],["Mohammad Forhad Hossain"],["Niger Sultana"],["Mahmudul Hasan"]],src:"ChemRxiv preprint, DOI 10.26434/chemrxiv.15008049/v1",status:"Under review at Chemical Engineering Journal Advances",
+  summary:"Combines adsorption experiments, molecular simulation and physics-informed machine learning to explain and predict reactive-dye uptake on a biofilm made from waste cotton.",
+  role:"Inverse physics-informed neural network, model benchmarking and code. Molecular dynamics and DFT were carried out by co-authors.",links:[["preprint","https://doi.org/10.26434/chemrxiv.15008049/v1"],["code","https://github.com/Tinonturja/WCF_Biofilm_Adsorption"],["software DOI","https://doi.org/10.5281/zenodo.21952872"]]},
+ {kind:"Manuscript under review · 2026",other:true,title:"Unmasking Free VPNs: An Empirical Evaluation of Performance, Data-Leak Protection and Privacy Policies of Five Popular Services",authors:[["Fawaz Farabi"],[ME,1],["Mohammad Forhad Hossain"]],src:"Submitted manuscript, October 2026",status:"Under review at Security and Privacy (Wiley)",
+  summary:"An empirical comparison of five popular free VPN services on performance, protection against data leaks, and what their privacy policies say.",
+  role:"Coding and comparative analysis of the VPN services; corresponding author.",links:[]}
+];
+const pubHTML=p=>`<li class="pub${p.thumb?" hasthumb":""}">${p.thumb?`<img class="pthumb" src="${esc(p.thumb)}" alt="" loading="lazy">`:""}<div><p class="kind">${esc(p.kind)}</p><h3>${p.links[0]?`<a href="${esc(p.links[0][1])}" style="color:inherit;text-decoration:none">${esc(p.title)}</a>`:esc(p.title)}</h3>
+<p class="auth">${p.authors.map(([n,c])=>n===ME?`<b>${esc(n)}${c?"*":""}</b>`:esc(n)+(c?"*":"")).join(", ")}</p>
+<p class="small" style="margin:4px 0 0">${esc(p.src)}. <span style="color:var(--ink)">${esc(p.status)}.</span></p>
+${p.role?`<p class="small" style="margin:6px 0 0"><b style="color:var(--ink);font-weight:500">My role:</b> ${esc(p.role)}</p>`:""}
+<details><summary>Abstract</summary><div><p style="margin-top:0">${esc(p.summary)}</p></div></details>
+${p.links.length?`<p class="plinks">${p.links.map(([l,h])=>`<a href="${esc(h)}">${esc(l)}</a>`).join("")}</p>`:""}</div></li>`;
+document.getElementById("publist").innerHTML=pubs.filter(p=>!p.other).map(pubHTML).join("");
+document.getElementById("otherlist").innerHTML=pubs.filter(p=>p.other).map(pubHTML).join("");
+
+const reports=[["Efficient-FashionBERT: a scalable two-tower model for cross-modal fashion retrieval",ME],["Learned query optimization in modern database systems: a survey",ME],["Fabric defect detection using histogram equalization and a convolutional neural network",ME+", Md. Mahir Uddin"],["Automated density-based splitting of merged clusters","Md. Mahir Uddin, "+ME],["An intelligent irrigation decision support system using IoT and weather data",ME+", Md. Mahir Uddin, Md. Mokit Hossain"],["A smart parking system for Bangladesh: bilingual licence-plate detection with IoT and WSN","Md. Motaharul Islam, "+ME]];
+document.getElementById("reports").innerHTML=reports.map(([t,a])=>`<li style="grid-template-columns:1fr"><span>${esc(t)}<span class="small" style="display:block">${esc(a)}</span></span></li>`).join("");
+
+const repos=[["Digital twin for bath temperature","smart-dyeing-digital-twin","https://github.com/Tinonturja/smart-dyeing-digital-twin",""],["Hidden evaluation choices (anomaly localization)","raw-fabrid-study","https://github.com/Tinonturja/raw-fabrid-study","10.5281/zenodo.24459807"],["Saccharum spontaneum film kinetics","Catkin_Biofilm_Adsorption","https://github.com/Tinonturja/Catkin_Biofilm_Adsorption","10.5281/zenodo.23195584"],["Waste-cotton biofilm PINN","WCF_Biofilm_Adsorption","https://github.com/Tinonturja/WCF_Biofilm_Adsorption","10.5281/zenodo.21952872"],["Fabric-video alignment pilot","tsfabrics_alignment_pilot","https://github.com/Tinonturja/tsfabrics_alignment_pilot",""]];
+document.getElementById("repos").innerHTML=repos.map(([p,n,h,d])=>`<tr><td>${esc(p)}</td><td><a href="${esc(h)}">${esc(n)}</a></td><td>${d?`<a href="https://doi.org/${esc(d)}">${esc(d)}</a>`:""}</td></tr>`).join("");
+
+const exp=[["Mar 2023 – May 2023","Industrial intern","Fakir Knitwears Ltd."],["Mar 2018 – Jun 2024","Instructor, Mathematics and Analytical Reasoning (part-time)","Udvash"]];
+const edu=[["2024 – 2025","M.Sc. in Computer Science and Engineering, Data Science concentration","United International University, Dhaka"],["2018 – 2023","B.Sc. in Textile Engineering, Dyes and Chemicals","Bangladesh University of Textiles, Dhaka"]];
+const rows=a=>a.map(([w,t,s])=>`<li><span class="when">${esc(w)}</span><span><b style="font-weight:500">${esc(t)}</b><span class="small" style="display:block">${esc(s)}</span></span></li>`).join("");
+document.getElementById("exp").innerHTML=rows(exp);document.getElementById("edu").innerHTML=rows(edu);
+
+const tabs=["about","research","experience","publications","cv"];
+const projs=["p-anomaly","p-twin","p-pinn","p-video"];
+const alias={projects:"research",contact:"cv",interests:"about"};
+function show(){let h=location.hash.slice(1);if(alias[h]){h=alias[h];history.replaceState(null,"","#"+h);}const isP=projs.includes(h);const t=isP?"research":(tabs.includes(h)?h:"about");
+ for(const x of tabs)document.getElementById("tab-"+x).classList.toggle("on",x===t);
+ const R=document.getElementById("tab-research");R.classList.toggle("detail",isP);
+ for(const a of R.querySelectorAll("article.proj"))a.classList.toggle("cur",a.id===h);
+ for(const a of document.querySelectorAll("nav a")){if(a.getAttribute("href")==="#"+t)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");}}
+let pending=null;
+document.addEventListener("click",e=>{const c=e.target.closest("[data-jump]");if(c)pending=c.dataset.jump;});
+addEventListener("hashchange",()=>{show();if(pending){const el=document.getElementById(pending);pending=null;if(el)el.scrollIntoView({behavior:"smooth"});}else scrollTo(0,0);});
+document.addEventListener("click",e=>{const c=e.target.closest("[data-jump]");if(c&&location.hash===c.getAttribute("href")){e.preventDefault();document.getElementById(c.dataset.jump)?.scrollIntoView({behavior:"smooth"});pending=null;}});
+show();
+}
+</script>
+</body>
 </html>
